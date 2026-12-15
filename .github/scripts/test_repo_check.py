@@ -161,6 +161,72 @@ class RepoCheckTests(unittest.TestCase):
             self.assertFalse(any("TEMPLATE.md" in e for e in errors))
             self.assertFalse(any(".github" in e for e in errors))
 
+    def test_uppercase_md_extension_checked_for_naming_and_h1(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_text(root, "bittensor/subnets/SN64.MD", "## Missing H1\n\nBody.\n")
+
+            errors = repo_check.check_repository(root)
+            self.assertEqual(len(errors), 2)
+            self.assertTrue(any("[naming]" in e and "SN64.MD" in e for e in errors))
+            self.assertTrue(any("[structure]" in e and "SN64.MD" in e for e in errors))
+
+    def test_nested_backtick_inline_and_indented_fences_ignored(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_text(
+                root,
+                "README.md",
+                (
+                    "# Root\n\n"
+                    "Use `` ``` `` for code blocks and `[bad](./missing.md)` inline.\n\n"
+                    "1. Example inside list:\n\n"
+                    "   ~~~markdown\n"
+                    "   [indented-bad](./missing-fence.md)\n"
+                    "   TODO: indented example\n"
+                    "   ~~~\n"
+                ),
+            )
+
+            errors = repo_check.check_repository(root)
+            self.assertEqual(errors, [])
+
+    def test_relative_link_escaping_repo_root_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            outer = Path(tmp)
+            root = outer / "repo"
+            root.mkdir()
+            write_text(outer, "outside.md", "# Outside\n")
+            write_text(
+                root,
+                "README.md",
+                "# Root\n\n[EscapeDir](../)\n[EscapeFile](../outside.md)\n",
+            )
+
+            errors = repo_check.check_repository(root)
+            self.assertEqual(len(errors), 2)
+            self.assertTrue(any("../" in e for e in errors))
+            self.assertTrue(any("../outside.md" in e for e in errors))
+
+    def test_utf8_bom_h1_passes_and_non_utf8_reports_clean_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_bytes(
+                root,
+                "bittensor/subnets/sn1-bom.md",
+                "\ufeff# SN1 BOM Heading\n\nValid UTF-8 with BOM.\n".encode("utf-8"),
+            )
+            write_bytes(
+                root,
+                "literature/notes/2026-gbk.md",
+                "# 中文标题\n\n正文".encode("gbk"),
+            )
+
+            errors = repo_check.check_repository(root)
+            self.assertEqual(len(errors), 1)
+            self.assertTrue(any("[encoding]" in e and "2026-gbk.md" in e for e in errors))
+            self.assertFalse(any("sn1-bom.md" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -23,8 +23,7 @@ CONTENT_DIRS = (
 EXEMPT_FILENAMES = {"README.md", "TEMPLATE.md"}
 LOWERCASE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*\.md$")
 H1_RE = re.compile(r"(?m)^#\s+\S")
-FENCED_CODE_RE = re.compile(r"(?m)^([`~]{3,})[^\n]*\n.*?^\1\s*$", re.DOTALL)
-INLINE_CODE_RE = re.compile(r"(`+)(?:(?!\1).)+?\1", re.DOTALL)
+FENCE_OPEN_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})")
 MARKDOWN_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\n]+)\)")
 BANNED_PLACEHOLDER_PATTERNS = (
     re.compile(r"arXiv:\s*(?:xxxx|\d{4}\.x+)", re.IGNORECASE),
@@ -34,10 +33,79 @@ BANNED_PLACEHOLDER_PATTERNS = (
 )
 
 
+def _strip_fenced_code(text: str) -> str:
+    """Remove CommonMark/GFM fenced code blocks, including indented fences."""
+    out_lines: list[str] = []
+    fence_char: str | None = None
+    fence_len = 0
+    for line in text.splitlines(keepends=True):
+        if fence_char is None:
+            match = FENCE_OPEN_RE.match(line)
+            if match:
+                run = match.group(1)
+                # Per CommonMark, backtick fence info strings cannot contain backticks.
+                rest = line[match.end() :]
+                if run[0] == "`" and "`" in rest:
+                    out_lines.append(line)
+                else:
+                    fence_char = run[0]
+                    fence_len = len(run)
+                    out_lines.append("\n")
+            else:
+                out_lines.append(line)
+        else:
+            stripped = line.lstrip(" \t").rstrip("\r\n")
+            if (
+                stripped
+                and all(ch == fence_char for ch in stripped.rstrip(" \t"))
+                and len(stripped.rstrip(" \t")) >= fence_len
+            ):
+                fence_char = None
+                fence_len = 0
+            out_lines.append("\n")
+    return "".join(out_lines)
+
+
+def _strip_inline_code(text: str) -> str:
+    """Remove CommonMark inline code spans with exact-length backtick matching."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if text[i] != "`":
+            out.append(text[i])
+            i += 1
+            continue
+        j = i
+        while j < n and text[j] == "`":
+            j += 1
+        run_len = j - i
+        # Scan forward for a closing backtick run of exact length run_len
+        k = j
+        found_end = -1
+        while k < n:
+            if text[k] != "`":
+                k += 1
+                continue
+            m = k
+            while m < n and text[m] == "`":
+                m += 1
+            if m - k == run_len:
+                found_end = m
+                break
+            k = m
+        if found_end != -1:
+            out.append(" ")
+            i = found_end
+        else:
+            out.append(text[i:j])
+            i = j
+    return "".join(out)
+
+
 def strip_code(text: str) -> str:
     """Remove fenced and inline code spans so examples do not trigger false positives."""
-    without_fenced = FENCED_CODE_RE.sub("", text)
-    return INLINE_CODE_RE.sub("", without_fenced)
+    return _strip_inline_code(_strip_fenced_code(text))
 
 
 def iter_repo_files(root: Path) -> Iterable[Path]:
@@ -48,6 +116,21 @@ def iter_repo_files(root: Path) -> Iterable[Path]:
         if ".git" in rel_parts:
             continue
         yield path
+
+
+def load_markdown_files(root: Path) -> tuple[dict[Path, str], list[str]]:
+    """Read all Markdown files once using utf-8-sig; collect clean encoding errors."""
+    contents: dict[Path, str] = {}
+    errors: list[str] = []
+    for path in iter_repo_files(root):
+        if path.suffix.lower() != ".md":
+            continue
+        rel = path.relative_to(root).as_posix()
+        try:
+            contents[path] = path.read_text(encoding="utf-8-sig")
+        except UnicodeDecodeError:
+            errors.append(f"[encoding] Markdown file must be UTF-8 encoded: {rel}")
+    return contents, errors
 
 
 def extract_link_target(raw_target: str) -> str:
@@ -74,14 +157,14 @@ def check_binary_and_size(root: Path) -> list[str]:
     return errors
 
 
-def check_content_naming_and_h1(root: Path) -> list[str]:
+def check_content_naming_and_h1(root: Path, md_contents: dict[Path, str]) -> list[str]:
     errors: list[str] = []
     for content_dir in CONTENT_DIRS:
         abs_dir = root / content_dir
         if not abs_dir.exists():
             continue
-        for path in sorted(abs_dir.rglob("*.md")):
-            if not path.is_file():
+        for path in sorted(abs_dir.rglob("*")):
+            if not path.is_file() or path.suffix.lower() != ".md":
                 continue
             rel = path.relative_to(root).as_posix()
             if path.name in EXEMPT_FILENAMES:
@@ -90,19 +173,20 @@ def check_content_naming_and_h1(root: Path) -> list[str]:
                 errors.append(
                     f"[naming] Content filename must be lowercase letters/digits/hyphens/underscores: {rel}"
                 )
-            text = path.read_text(encoding="utf-8")
+            text = md_contents.get(path)
+            if text is None:
+                continue
             if not H1_RE.search(strip_code(text)):
                 errors.append(f"[structure] Content file missing top-level '# ' H1 heading: {rel}")
     return errors
 
 
-def check_relative_links(root: Path) -> list[str]:
+def check_relative_links(root: Path, md_contents: dict[Path, str]) -> list[str]:
     errors: list[str] = []
-    for path in iter_repo_files(root):
-        if path.suffix.lower() != ".md":
-            continue
+    root_resolved = root.resolve()
+    for path, text in sorted(md_contents.items()):
         rel = path.relative_to(root).as_posix()
-        cleaned = strip_code(path.read_text(encoding="utf-8"))
+        cleaned = strip_code(text)
         for match in MARKDOWN_LINK_RE.finditer(cleaned):
             raw_target = extract_link_target(match.group(1))
             if not raw_target or raw_target.startswith("#"):
@@ -115,7 +199,8 @@ def check_relative_links(root: Path) -> list[str]:
                 continue
             decoded = urllib.parse.unquote(path_part)
             resolved = (root / decoded.lstrip("/")) if decoded.startswith("/") else (path.parent / decoded)
-            if not resolved.exists():
+            resolved_target = resolved.resolve()
+            if not resolved_target.is_relative_to(root_resolved) or not resolved_target.exists():
                 errors.append(f"[link] Broken relative link in {rel}: {raw_target}")
     return errors
 
@@ -132,13 +217,13 @@ def is_placeholder_checked_file(rel_path: Path) -> bool:
     return rel_path.parts[0] in {"literature", "bittensor"}
 
 
-def check_placeholders(root: Path) -> list[str]:
+def check_placeholders(root: Path, md_contents: dict[Path, str]) -> list[str]:
     errors: list[str] = []
-    for path in iter_repo_files(root):
+    for path, text in sorted(md_contents.items()):
         rel_path = path.relative_to(root)
         if not is_placeholder_checked_file(rel_path):
             continue
-        cleaned = strip_code(path.read_text(encoding="utf-8"))
+        cleaned = strip_code(text)
         for pattern in BANNED_PLACEHOLDER_PATTERNS:
             for match in pattern.finditer(cleaned):
                 errors.append(
@@ -149,11 +234,12 @@ def check_placeholders(root: Path) -> list[str]:
 
 def check_repository(root: Path) -> list[str]:
     """Run all deterministic repository quality checks."""
-    errors: list[str] = []
+    md_contents, encoding_errors = load_markdown_files(root)
+    errors: list[str] = list(encoding_errors)
     errors.extend(check_binary_and_size(root))
-    errors.extend(check_content_naming_and_h1(root))
-    errors.extend(check_relative_links(root))
-    errors.extend(check_placeholders(root))
+    errors.extend(check_content_naming_and_h1(root, md_contents))
+    errors.extend(check_relative_links(root, md_contents))
+    errors.extend(check_placeholders(root, md_contents))
     return errors
 
 
@@ -182,12 +268,11 @@ def _probe_url(url: str, timeout: float) -> str:
 
 def check_external_links(root: Path, timeout: float = 10.0) -> list[tuple[str, str, str]]:
     """Probe all external HTTP/HTTPS links in Markdown files and return (file, url, status)."""
+    md_contents, _ = load_markdown_files(root)
     url_to_files: dict[str, list[str]] = {}
-    for path in iter_repo_files(root):
-        if path.suffix.lower() != ".md":
-            continue
+    for path, text in sorted(md_contents.items()):
         rel = path.relative_to(root).as_posix()
-        cleaned = strip_code(path.read_text(encoding="utf-8"))
+        cleaned = strip_code(text)
         for match in MARKDOWN_LINK_RE.finditer(cleaned):
             target = extract_link_target(match.group(1))
             if target.lower().startswith(("http://", "https://")):
