@@ -227,6 +227,17 @@ class RepoCheckTests(unittest.TestCase):
             self.assertTrue(any("[encoding]" in e and "2026-gbk.md" in e for e in errors))
             self.assertFalse(any("sn1-bom.md" in e for e in errors))
 
+    def test_bittensor_reports_naming_and_h1_enforced(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_text(root, "bittensor/reports/README.md", "# Reports\n")
+            write_text(root, "bittensor/reports/Bad Report.md", "## No H1\n")
+
+            errors = repo_check.check_repository(root)
+            self.assertEqual(len(errors), 2)
+            self.assertTrue(any("[naming]" in e and "Bad Report.md" in e for e in errors))
+            self.assertTrue(any("[structure]" in e and "Bad Report.md" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

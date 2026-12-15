@@ -12,6 +12,21 @@
 
 ---
 
+## 深度综述与长篇精读
+
+本板块已沉淀 6 篇社区原创系统综述、实证证据库与经典文献中文精翻，可直接作为学术检索与机制研究的配套长篇导读：
+
+| 文档 | 类型 | 内容概览 | 入口 |
+| :--- | :--- | :--- | :--- |
+| DeAI 学术研究方向全景分类图谱（SoK Taxonomy） | 原创综述 | 四大支柱 × 十二子方向的技术演进脉络、边界与开放研究课题 | [2026-deai-sok-taxonomy.md](./notes/2026-deai-sok-taxonomy.md) |
+| DeAI 全生命周期三层栈全景综述（v4.0） | 原创综述 | 从底层资源栈、中层模型栈到上层经济栈的产业瓶颈与路线解析 | [2026-deai-three-layer-stack-survey.md](./notes/2026-deai-three-layer-stack-survey.md) |
+| DeAI 核心论点支持文献与实证证据链全景库 | 实证证据库 | 45 个底层技术与经济命题的文献依据、量化基准与工程边界核验 | [2026-deai-evidence-base.md](./notes/2026-deai-evidence-base.md) |
+| Delphi Digital《高塔与广场》精读笔记 | 研报精读 | *DeAI I: The Tower & the Square* 深度中文拆解与笔记 | [2026-delphi-deai-tower-and-square.md](./notes/2026-delphi-deai-tower-and-square.md) |
+| Bittensor 协议实证分析（MARBLE 2025 中文精翻） | 论文全译 | `P5-02`（`arXiv:2507.02951`）逐节中译与 12 张实证原图 | [2025-lui-bittensor-empirical-zh.md](./notes/2025-lui-bittensor-empirical-zh.md) |
+| x402 支付协议白皮书中文精翻 | 白皮书全译 | HTTP 402 机器原生微支付开放标准完整中译本 | [2024-x402-whitepaper-zh.md](./notes/2024-x402-whitepaper-zh.md) |
+
+---
+
 ## 产业三层栈与四维学术支柱交叉映射
 
 如果你更习惯从产业视角（资源层 / 模型层 / 经济层）定位研究问题，可先按下方矩阵索引至对应支柱与编号：
@@ -118,7 +133,7 @@
 | 编号 | 归属生态与平台 | 论文、报告或开源实现 | 类型 | 核心作者与团队 | 核心原语与贡献 | 精读笔记 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `P5-01` | Bittensor 协议层 | [BitTensor: A Peer-to-Peer Intelligence Market](https://arxiv.org/abs/2003.03917) (2020) / [Official Whitepaper](https://bittensor.com/whitepaper) | Whitepaper | Yuma Rao, Jacob Steeves, Ala Shaabana et al. (Opentensor) | 提出对等智能市场架构与抗少数共谋激励剪裁机制，奠定 Bittensor 与 Yuma 共识基础 | 待投稿 |
-| `P5-02` | Bittensor 协议与子网实证 | [Bittensor Protocol: The Bitcoin in Decentralized Artificial Intelligence? A Critical and Empirical Analysis](https://arxiv.org/abs/2507.02951) (2025) | MARBLE 2025 | Elizabeth Lui, Jiahao Sun (ICL / FLock.io) | 对 Bittensor 链上质押集中度、奖励分布与权重复制搭便车漏洞进行系统实证与博弈分析 | 待投稿 |
+| `P5-02` | Bittensor 协议与子网实证 | [Bittensor Protocol: The Bitcoin in Decentralized Artificial Intelligence? A Critical and Empirical Analysis](https://arxiv.org/abs/2507.02951) (2025) | MARBLE 2025 | Elizabeth Lui, Jiahao Sun (ICL / FLock.io) | 对 Bittensor 链上质押集中度、奖励分布与权重复制搭便车漏洞进行系统实证与博弈分析 | [中文精翻](./notes/2025-lui-bittensor-empirical-zh.md) |
 | `P5-03` | Bittensor SN9 (Macrocosmos) | [Incentivised Orchestrated Training Architecture (IOTA): A Technical Primer for Release](https://arxiv.org/abs/2507.17766) (2025) / [Code](https://github.com/macrocosm-os/iota) | Tech Report & Repo | Macrocosmos AI | 结合 SWARM 流水线切片、激活压缩、蝶形全规约与连续边际贡献评估实现互联网规模协同预训练 | 待投稿 |
 | `P5-04` | Bittensor SN3 (Templar) | [Covenant-72B: Pre-Training a 72B LLM with Trustless Peers Over-the-Internet](https://arxiv.org/abs/2603.08163) (2026) / [Code](https://github.com/one-covenant/templar) | Tech Report & Repo | Templar Team | 记录基于无许可公网分散节点完成 72B 稠密大模型从零预训练的通信同步、验证与激励设计 | 待投稿 |
 | `P5-05` | Bittensor SN64 (Chutes) | [Chutes Serverless AI](https://github.com/rayonlabs/chutes) / [chutes-miner](https://github.com/chutesai/chutes-miner) | Open-Source Protocol | Rayon Labs / Chutes | 无服务器去中心化模型推理子网实现，涵盖矿工调度、吞吐计量与推理输出抽检机制 | 待投稿 |

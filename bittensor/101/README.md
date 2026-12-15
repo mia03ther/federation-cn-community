@@ -14,6 +14,9 @@
   - [Bittensor 白皮书](https://bittensor.com/whitepaper)（历史设计背景，现行机制以官方文档与链上规则为准）
   - [Learn Bittensor](https://learnbittensor.org/) 与 [Yuma 共识概念文档](https://learnbittensor.org/concepts/scoring-rewards/yuma-consensus)
   - [OpenTensor BITs 协议改进提案仓库](https://github.com/opentensor/bits)（包含 Dynamic TAO 等协议规范）
+- **社区中文核心解读**
+  - [白话 Yuma 共识：去中心化 AI 网络的博弈与分钱法则](./yuma-consensus-plain-guide.md)（图文结合拆解中位数截断与 Bonds 机制）
+  - [Yuma 共识官方文档中文版](./yuma-consensus-docs-zh.md)（协议公式与机制完整对照译文）
 - **高频术语速查**
 
 | 术语 | 含义说明 |

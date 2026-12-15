@@ -12,6 +12,7 @@
    - 提交论文精读：复制 [literature/TEMPLATE.md](./literature/TEMPLATE.md) 到 `literature/notes/YYYY-<short-slug>.md`，并在文献总表中挂出相对链接。
    - 补充 Bittensor 101 笔记或勘误：在 `bittensor/101/` 下新增 `.md` 文件或更新 [bittensor/101/README.md](./bittensor/101/README.md)。
    - 提交子网机制拆解：复制 [bittensor/subnets/TEMPLATE.md](./bittensor/subnets/TEMPLATE.md) 到 `bittensor/subnets/sn<编号>-<子网名>.md`，并在 [bittensor/subnets/README.md](./bittensor/subnets/README.md) 案例表登记。
+   - 提交 Bittensor 深度研报或海外研究译文：在 `bittensor/reports/` 下新增 `YYYY-<short-slug>.md`，并在 [bittensor/reports/README.md](./bittensor/reports/README.md) 登记。
 3. **提交 Pull Request**：按 PR 模板勾选自检项并简述改动。
 
 如仅想反馈文档错误或提出讨论，也可以直接在仓库 Issues 中留言。

@@ -19,6 +19,7 @@ CONTENT_DIRS = (
     Path("literature/notes"),
     Path("bittensor/101"),
     Path("bittensor/subnets"),
+    Path("bittensor/reports"),
 )
 EXEMPT_FILENAMES = {"README.md", "TEMPLATE.md"}
 LOWERCASE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*\.md$")

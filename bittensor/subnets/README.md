@@ -32,11 +32,15 @@
 
 ## 已收录子网案例
 
-> 欢迎提交首篇子网机制拆解 PR：复制 [TEMPLATE.md](./TEMPLATE.md) 到 `bittensor/subnets/sn<编号>-<子网名>.md`（例如 `sn64-chutes.md`），撰写完成后在下表新增一行即可。协作规范见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+> 欢迎继续提交子网机制拆解 PR：复制 [TEMPLATE.md](./TEMPLATE.md) 到 `bittensor/subnets/sn<编号>-<子网名>.md`（例如 `sn64-chutes.md`），撰写完成后在下表新增一行即可。协作规范见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 | NetUID | 子网名称 | 场景分类 | 关键机制特征 | 拆解文章 | 研究日期 |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| — | 开放投稿中 | 模型训练 / 推理 / 数据 / 预测 / Agent | 复制 [TEMPLATE.md](./TEMPLATE.md) 提交 PR | — | — |
+| `SN116` | Carbon | DeSci / 物理 AI | 物理实验证据层、外推可信边界评估与七步验证闭环 | [sn116-carbon.md](./sn116-carbon.md) | `2026-10-13` |
+
+### 跨子网与跨平台微观对比研究
+
+- [DeAI 平台与子网微观研究全景：Bittensor 六大子网赛道 vs 非 Bittensor 十大平台](./platform-and-subnets-landscape.md)（横向对比 Bittensor 核心子网与独立 DeAI 平台的激励机制、验证算法与实测指标）
 
 ## 研究参考资料
 
