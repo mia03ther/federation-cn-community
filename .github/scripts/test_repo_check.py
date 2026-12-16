@@ -137,6 +137,7 @@ class RepoCheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write_text(root, "README.md", "# Root\n\nTBD\n")
+            write_text(root, "BOUNTIES.md", "# Bounties\n\nTODO: fill bounty\n")
             write_text(
                 root,
                 "literature/README.md",
@@ -154,8 +155,9 @@ class RepoCheckTests(unittest.TestCase):
             )
 
             errors = repo_check.check_repository(root)
-            self.assertEqual(len(errors), 5)
+            self.assertEqual(len(errors), 6)
             self.assertTrue(any("README.md" in e and "TBD" in e for e in errors))
+            self.assertTrue(any("BOUNTIES.md" in e and "TODO:" in e for e in errors))
             self.assertTrue(any("literature/README.md" in e and "arXiv:2502.xxxxx" in e for e in errors))
             self.assertTrue(any("literature/README.md" in e and "待补原 PDF 链接" in e for e in errors))
             self.assertFalse(any("TEMPLATE.md" in e for e in errors))

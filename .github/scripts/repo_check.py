@@ -214,7 +214,7 @@ def is_placeholder_checked_file(rel_path: Path) -> bool:
         return False
     if rel_path.name == "TEMPLATE.md":
         return False
-    if rel_path.as_posix() in {"README.md", "CONTRIBUTING.md"}:
+    if rel_path.as_posix() in {"README.md", "CONTRIBUTING.md", "BOUNTIES.md"}:
         return True
     return rel_path.parts[0] in {"literature", "bittensor"}
 

@@ -39,4 +39,4 @@
 
 ## 社区 XP 积分对接
 
-PR 合入 `main` 后，如需计入社区荣誉与 XP 积分，可凭已合并的 PR 链接前往 [HackQuest Bittensor 中文社区](https://www.hackquest.io/zh-cn/my-community/Bittensor/Bittensor-%E4%B8%AD%E6%96%87%E7%A4%BE%E5%8C%BA) 对应任务栏提交登记。
+急缺选题与对应 XP 悬赏档位见 [BOUNTIES.md](./BOUNTIES.md)。PR 合入 `main` 后，如需计入社区荣誉与 XP 积分，可凭已合并的 PR 链接前往 [HackQuest Bittensor 中文社区](https://www.hackquest.io/zh-cn/my-community/Bittensor/Bittensor-%E4%B8%AD%E6%96%87%E7%A4%BE%E5%8C%BA) 对应任务栏提交登记。
