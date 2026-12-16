@@ -7,6 +7,7 @@
 | NetUID | 子网 | 方向 | 核心机制 | 日期 |
 | :---: | :--- | :--- | :--- | :--- |
 | `SN116` | [Carbon](./sn116-carbon.md) | DeSci / 物理 AI | 物理实验证据层、外推可信边界与七步验证 | `2026-10-13` |
+| `SN5` | [OpenKaito](./sn5-openkaito.md) | 数据生产 / Agent | 文本 Embedding 训练与服务、InfoNCE 对比损失评估 | `2026-12-16` |
 
 ## 跨子网研究
 
