@@ -35,12 +35,12 @@ source .venv/bin/activate
 uv pip install bittensor
 ```
 
-如果不用 `uv`，也可以直接用标准库创建虚拟环境并配合 `pip` 安装（克隆 [bittensor-camp-kit](https://github.com/moonshotcommons/bittensor-camp-kit) 后执行）：
+如果不用 `uv`，也可以直接用标准库创建虚拟环境并配合 `pip` 安装：
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install bittensor
 ```
 
 ## 3. 检查是否装对

@@ -9,6 +9,5 @@ Federation by Opentensor 中文社区的去中心化 AI 文献索引与 Bittenso
 
 - [Federation China](https://federation.opentensor.ai/hubs/china)
 - [HackQuest 中文社区](https://www.hackquest.io/zh-cn/my-community/Bittensor/Bittensor-%E4%B8%AD%E6%96%87%E7%A4%BE%E5%8C%BA)
-- [bittensor-camp-kit](https://github.com/moonshotcommons/bittensor-camp-kit)
 
 [MIT License](./LICENSE)

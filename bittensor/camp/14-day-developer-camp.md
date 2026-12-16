@@ -1,6 +1,6 @@
 # Bittensor 14 天开发者共学营学习手册
 
-本手册整理自 Bittensor 中文社区 14 天开发者实战共学营，基于 `bittensor` 11.x（Python SDK 与 `btcli` 11.x）和开源配套代码库 [moonshotcommons/bittensor-camp-kit](https://github.com/moonshotcommons/bittensor-camp-kit) 编写，适合具备基础命令行与 Python 经验的开发者按 14 天节奏自学或跟营实操。
+本手册整理自 Bittensor 中文社区 14 天开发者实战共学营，基于 `bittensor` 11.x（Python SDK 与 `btcli` 11.x）编写，适合具备基础命令行与 Python 经验的开发者按 14 天节奏自学或跟营实操。
 
 > 本手册只讨论协议规则、工程实现与基础设施成本测算，不构成代币交易、投资或收益测算建议。零编程基础的读者请看 [14 天零基础共学手册](./14-day-beginner-camp.md)。
 
@@ -13,9 +13,9 @@
 
 第二周采用本地教学链有两个原因：一是公开测试网上很难获得足够质押以拿到验证许可（`validator_permit`），无法完整演练权重上链；二是本地链自带测试 TAO，每一步都能看到真实的链上状态与出块结果。公开测试网在 Day 08 保留为选做体验。
 
-### 前置环境与代码仓库
+### 前置环境与配套资料
 
-- **配套代码库**：克隆 [moonshotcommons/bittensor-camp-kit](https://github.com/moonshotcommons/bittensor-camp-kit)，内含全程脚本、模拟器和一册到底交互式手册 [`Bittensor_14天共学营_交互式实战手册.ipynb`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/Bittensor_14%E5%A4%A9%E5%85%B1%E5%AD%A6%E8%90%A5_%E4%BA%A4%E4%BA%92%E5%BC%8F%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C.ipynb)（支持 VS Code / Cursor / JupyterLab，包含 `TODO 0`–`TODO 4` 编程练习）。
+- **配套脚本与 Notebook**：共学营本地链脚本、Yuma 模拟器与交互式 Notebook（含 `TODO 0`–`TODO 4` 编程练习）随当期共学营发放；如自行搭建本地链，可直接参考官方 [Local Development](https://www.bittensor.com/docs/guides/local-development) 与 [bittensor-subnet-template](https://github.com/RaoFoundation/bittensor-subnet-template)。
 - **操作系统与依赖**：macOS 或 Linux（Windows 请使用 WSL 2 或 Linux 云主机），Python `3.10–3.14`；第二周需提前安装 Docker 与 PM2。
 - **版本说明与旧版迁移**：安装步骤、11.x 参数对照与常见问题见 [Bittensor 11.x 环境安装与版本说明](./environment-setup.md) 及官方 [Migration Guide](https://www.bittensor.com/docs/migration)。
 - **延伸参考**：[补充教学视频清单](./supplementary-videos.md) · [矿工日常运营与收支记录模板](./miner-ops-log-template.md) · [白话 Yuma 共识](../101/yuma-consensus-plain-guide.md)。
@@ -37,7 +37,6 @@ Day 05 的 Yuma 共识通过官方文档与本地模拟器学习；第 08 课完
 
 | 主题 | 文档与工具链接 | 对应日程 |
 | :--- | :--- | :--- |
-| 配套实操仓库 | [moonshotcommons/bittensor-camp-kit](https://github.com/moonshotcommons/bittensor-camp-kit) | Day 02、05、07–13 |
 | 新旧版本迁移 | [Bittensor Migration Guide](https://www.bittensor.com/docs/migration) | 全程参考（Day 02 重点） |
 | 钱包与密钥安全 | [Wallets and Keys](https://www.bittensor.com/docs/concepts/wallets) | Day 02 |
 | 区块与子网浏览器 | [Taostats](https://taostats.io) · [Subnets 子网列表](https://taostats.io/subnets) | Day 02–04、06 |
@@ -119,7 +118,7 @@ Day 05 的 Yuma 共识通过官方文档与本地模拟器学习；第 08 课完
 
 运行本地 Yuma 共识模拟器观察异常权重如何被多数质押截断、偏离共识的验证者分红如何下降，并掌握 Commit-Reveal 机制防抄权重的原理与边界。
 
-**学习资源**：[Yuma Consensus](https://learnbittensor.org/concepts/scoring-rewards/yuma-consensus) · [白话 Yuma 共识](../101/yuma-consensus-plain-guide.md) · [Validating（Commit-reveal 一节）](https://www.bittensor.com/docs/guides/validating) · 配套模拟器 [`tools/day05_yuma_sim.py`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/tools/day05_yuma_sim.py)
+**学习资源**：[Yuma Consensus](https://learnbittensor.org/concepts/scoring-rewards/yuma-consensus) · [白话 Yuma 共识](../101/yuma-consensus-plain-guide.md) · [Validating（Commit-reveal 一节）](https://www.bittensor.com/docs/guides/validating) · 配套模拟器 `tools/day05_yuma_sim.py`
 
 **验收题目**
 
@@ -152,7 +151,7 @@ Day 05 的 Yuma 共识通过官方文档与本地模拟器学习；第 08 课完
 
 补齐前 6 天未完成的练习，并启动 Docker 预拉本地教学链镜像，确保第二周代码实操环境就绪。
 
-**学习资源**：配套环境自检脚本 [`tools/day07_check_env.py`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/tools/day07_check_env.py)
+**学习资源**：配套环境自检脚本 `tools/day07_check_env.py`
 
 **验收题目**
 
@@ -168,7 +167,7 @@ Day 05 的 Yuma 共识通过官方文档与本地模拟器学习；第 08 课完
 
 在本地启动 12 秒出块的 Subtensor 教学链，通过脚本创建教学子网、注册验证者与三个矿工（你的矿工加两个陪练节点）并完成质押，观察注册价格动态变化与 `validator_permit` 归属。
 
-**学习资源**：[Local Development](https://www.bittensor.com/docs/guides/local-development) · [Mining（注册一节）](https://www.bittensor.com/docs/guides/mining) · [Registration Burn](https://www.bittensor.com/docs/guides/mining/burn) · [TaoSwap Testnet Faucet](https://taoswap.org/testnet-faucet) · 配套脚本 [`scripts/start_localnet.sh`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/scripts/start_localnet.sh)、[`scripts/setup_localnet.sh`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/scripts/setup_localnet.sh) · Notebook `TODO 3`
+**学习资源**：[Local Development](https://www.bittensor.com/docs/guides/local-development) · [Mining（注册一节）](https://www.bittensor.com/docs/guides/mining) · [Registration Burn](https://www.bittensor.com/docs/guides/mining/burn) · [TaoSwap Testnet Faucet](https://taoswap.org/testnet-faucet) · 配套脚本 `scripts/start_localnet.sh`、`scripts/setup_localnet.sh` · Notebook `TODO 3`
 
 **验收题目**
 
@@ -181,7 +180,7 @@ Day 05 的 Yuma 共识通过官方文档与本地模拟器学习；第 08 课完
 
 将矿工的网络端点（`ip:port`）登记上链，与两个陪练矿工一起接收验证者发出的签名请求，走通首次评测并定位日志报错。
 
-**学习资源**：[Bittensor 101 第 06 课](https://www.bilibili.com/video/BV14MWu6wErj/)（后半部分） · [Signed Requests](https://www.bittensor.com/docs/guides/signed-requests) · [Mining](https://www.bittensor.com/docs/guides/mining) · 配套代码 [`arena/day09_10_miner/camp_miner.py`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/arena/day09_10_miner/camp_miner.py)、[`arena/day09_10_miner/practice_bots.py`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/arena/day09_10_miner/practice_bots.py)
+**学习资源**：[Bittensor 101 第 06 课](https://www.bilibili.com/video/BV14MWu6wErj/)（后半部分） · [Signed Requests](https://www.bittensor.com/docs/guides/signed-requests) · [Mining](https://www.bittensor.com/docs/guides/mining) · 配套代码 `arena/day09_10_miner/camp_miner.py`、`arena/day09_10_miner/practice_bots.py`
 
 **验收题目**
 
@@ -202,7 +201,7 @@ Day 05 的 Yuma 共识通过官方文档与本地模拟器学习；第 08 课完
 
 用诊断脚本排查端口监听、端点一致性、`ulimit -n` 以及无许可请求的 403 拦截，再修复 `camp_miner.py` 里的两处缺陷，让矿工得分超过两个陪练节点。
 
-**学习资源**：[Bittensor 101 第 07 课](https://www.bilibili.com/video/BV1UKWu6YEw5/) · [Signed Requests](https://www.bittensor.com/docs/guides/signed-requests) · [Mining](https://www.bittensor.com/docs/guides/mining) · [矿工日常运营与收支记录模板](./miner-ops-log-template.md) · 配套脚本 [`arena/day09_10_miner/diagnose_node.py`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/arena/day09_10_miner/diagnose_node.py) · 参考解析（卡壳时查阅）[`solutions/DAY10_MINER_FIXES.md`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/solutions/DAY10_MINER_FIXES.md)
+**学习资源**：[Bittensor 101 第 07 课](https://www.bilibili.com/video/BV1UKWu6YEw5/) · [Signed Requests](https://www.bittensor.com/docs/guides/signed-requests) · [Mining](https://www.bittensor.com/docs/guides/mining) · [矿工日常运营与收支记录模板](./miner-ops-log-template.md) · 配套脚本 `arena/day09_10_miner/diagnose_node.py` · 参考解析（卡壳时查阅）`solutions/DAY10_MINER_FIXES.md`
 
 **验收题目**
 
@@ -218,7 +217,7 @@ Day 05 的 Yuma 共识通过官方文档与本地模拟器学习；第 08 课完
 
 切换为验证者视角，跑通派题评分、EMA 历史平滑和权重归一化上链流程，并在 Commit-Reveal 解密生效后观察链上权重与矿工 `incentive` 排放变化。
 
-**学习资源**：[Bittensor 101 第 08 课](https://www.bilibili.com/video/BV1x3Wu6FE8j/) · [Validating](https://www.bittensor.com/docs/guides/validating) · [Emissions](https://www.bittensor.com/docs/concepts/emissions) · [Query Metagraph](https://www.bittensor.com/docs/query/metagraph) · 配套脚本 [`arena/day11_validator/camp_validator.py`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/arena/day11_validator/camp_validator.py)、[`arena/day11_validator/uid_monitor.py`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/arena/day11_validator/uid_monitor.py) · Notebook `TODO 4`
+**学习资源**：[Bittensor 101 第 08 课](https://www.bilibili.com/video/BV1x3Wu6FE8j/) · [Validating](https://www.bittensor.com/docs/guides/validating) · [Emissions](https://www.bittensor.com/docs/concepts/emissions) · [Query Metagraph](https://www.bittensor.com/docs/query/metagraph) · 配套脚本 `arena/day11_validator/camp_validator.py`、`arena/day11_validator/uid_monitor.py` · Notebook `TODO 4`
 
 **验收题目**
 
@@ -236,7 +235,7 @@ Day 05 的 Yuma 共识通过官方文档与本地模拟器学习；第 08 课完
 
 使用 PM2 统一托管矿工、陪练和监控进程，演练异常退出后的自动拉起，并用 `pm2-logrotate` 限制日志文件体积。
 
-**学习资源**：[PM2 Quick Start](https://pm2.keymetrics.io/docs/usage/quick-start/) · [pm2-logrotate](https://github.com/keymetrics/pm2-logrotate) · 配套配置 [`arena/day12_pm2/ecosystem.config.js`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/arena/day12_pm2/ecosystem.config.js)
+**学习资源**：[PM2 Quick Start](https://pm2.keymetrics.io/docs/usage/quick-start/) · [pm2-logrotate](https://github.com/keymetrics/pm2-logrotate) · 配套配置 `arena/day12_pm2/ecosystem.config.js`
 
 **验收题目**
 
@@ -248,12 +247,12 @@ Day 05 的 Yuma 共识通过官方文档与本地模拟器学习；第 08 课完
 
 将矿工封装进 Docker 容器运行，用 `.dockerignore` 隔离敏感文件，以只读挂载（`:ro`）向容器提供热密钥，并打通容器访问宿主机本地链的网络路径。
 
-**学习资源**：[Docker Get Started](https://docs.docker.com/get-started/) · [Docker Compose GPU Support](https://docs.docker.com/compose/how-tos/gpu-support) · 配套目录 [`arena/day13_docker`](https://github.com/moonshotcommons/bittensor-camp-kit/tree/main/arena/day13_docker)
+**学习资源**：[Docker Get Started](https://docs.docker.com/get-started/) · [Docker Compose GPU Support](https://docs.docker.com/compose/how-tos/gpu-support) · 配套目录 `arena/day13_docker/`
 
 **验收题目**
 
 1. 先停掉 PM2 里的宿主机矿工，再用 `docker compose -f arena/day13_docker/docker-compose.yml up -d --build` 启动矿工容器，截图 `docker compose ps`，再跑一次验证者确认容器里的矿工能正常得分。
-2. 截图 [`docker-compose.yml`](https://github.com/moonshotcommons/bittensor-camp-kit/blob/main/arena/day13_docker/docker-compose.yml) 中的 `volumes` 配置（钱包目录以只读 `:ro` 方式挂进容器），并说明 `.dockerignore` 防止了什么。
+2. 截图 `docker-compose.yml` 中的 `volumes` 配置（钱包目录以只读 `:ro` 方式挂进容器），并说明 `.dockerignore` 防止了什么。
 3. 回答：容器里的矿工要连宿主机上的本地链，链地址应该怎么填？如果换成需要 GPU 的子网，compose 文件要加什么？
 
 ### Day 14：结营验收

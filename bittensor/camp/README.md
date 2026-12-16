@@ -8,4 +8,4 @@
 - [补充教学视频清单](./supplementary-videos.md) — 课前准备至 Day 13 的 24 条延伸教学视频
 - [矿工日常运营与收支记录模板](./miner-ops-log-template.md) — 节点基线、评分延迟日志与成本/排放分立账本
 
-配套代码与 Notebook：[moonshotcommons/bittensor-camp-kit](https://github.com/moonshotcommons/bittensor-camp-kit) · 社区入口：[HackQuest 中文社区](https://www.hackquest.io/zh-cn/my-community/Bittensor/Bittensor-%E4%B8%AD%E6%96%87%E7%A4%BE%E5%8C%BA) · 基础概念：[Bittensor 101](../101/README.md)
+社区入口：[HackQuest 中文社区](https://www.hackquest.io/zh-cn/my-community/Bittensor/Bittensor-%E4%B8%AD%E6%96%87%E7%A4%BE%E5%8C%BA) · 基础概念：[Bittensor 101](../101/README.md)
