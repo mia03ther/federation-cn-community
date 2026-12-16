@@ -3,6 +3,7 @@
 ## 概念与协议
 
 - [白话 Yuma 共识：去中心化 AI 网络的博弈与分钱法则](./yuma-consensus-plain-guide.md)（原创）
+- [btcli 与矿工常见报错排障合集](./btcli-miner-troubleshooting-faq.md)（原创，排障 FAQ）
 - [Bittensor 白皮书](https://bittensor.com/whitepaper)
 - [Learn Bittensor](https://learnbittensor.org/) · [Yuma 共识文档](https://learnbittensor.org/concepts/scoring-rewards/yuma-consensus)
 - [OpenTensor BITs](https://github.com/opentensor/bits)
