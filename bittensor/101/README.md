@@ -26,6 +26,7 @@
 
 ## 课程与实操
 
+- 共学营手册：[14 天开发者实战与零基础学习手册](../camp/README.md)
 - 互动课：[HackQuest Bittensor Learning Track](https://www.hackquest.io/zh-cn/learning-track/Bittensor)
 - Bilibili 中文课：[01 网络与架构](https://www.bilibili.com/video/BV1dPh76HE7c/) · [02 钱包与密钥](https://www.bilibili.com/video/BV1nHpq6AESn/) · [03 子网与链上数据](https://www.bilibili.com/video/BV1sKWt6jESr/) · [06 典型 AI 子网](https://www.bilibili.com/video/BV14MWu6wErj/) · [08 验证者评分](https://www.bilibili.com/video/BV1x3Wu6FE8j/)
 - 本地链与源码：[bittensor-camp-kit](https://github.com/moonshotcommons/bittensor-camp-kit) · [本地开发指南](https://www.bittensor.com/docs/guides/local-development) · [矿工指南](https://www.bittensor.com/docs/guides/mining) · [RaoFoundation/bittensor](https://github.com/RaoFoundation/bittensor) · [bittensor-subnet-template](https://github.com/RaoFoundation/bittensor-subnet-template)

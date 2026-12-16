@@ -18,6 +18,7 @@ DISALLOWED_SUFFIXES = (".pdf", ".zip", ".tar.gz", ".tgz", ".docx", ".pptx")
 CONTENT_DIRS = (
     Path("literature/notes"),
     Path("bittensor/101"),
+    Path("bittensor/camp"),
     Path("bittensor/subnets"),
     Path("bittensor/reports"),
 )
