@@ -8,8 +8,8 @@
 
 | 板块 | 定位说明 | 快捷入口 |
 | :--- | :--- | :--- |
-| [去中心化 AI 文献库](./literature/README.md) | 按 4 大正交学科支柱 × 12 子方向整理的 65 篇核验论文总表、深度综述与经典文献精翻 | [文献总表](./literature/README.md) · [SoK 综述](./literature/notes/2026-deai-sok-taxonomy.md) · [精读模板](./literature/TEMPLATE.md) |
-| [Bittensor 中文共创](./bittensor/README.md) | Bittensor 101 学习路径、6 维度子网机制拆解与深度研报/外文精翻 | [101 路径](./bittensor/101/README.md) · [子网拆解](./bittensor/subnets/README.md) · [深度研报](./bittensor/reports/README.md) |
+| [去中心化 AI 文献库](./literature/README.md) | 按 4 大正交学科支柱 × 12 子方向整理的 65 篇核验论文总表与社区原创全景综述 | [文献总表](./literature/README.md) · [SoK 综述](./literature/notes/2026-deai-sok-taxonomy.md) · [精读模板](./literature/TEMPLATE.md) |
+| [Bittensor 中文共创](./bittensor/README.md) | Bittensor 101 学习路径、6 维度子网机制拆解与社区原创深度研报 | [101 路径](./bittensor/101/README.md) · [子网拆解](./bittensor/subnets/README.md) · [原创研报](./bittensor/reports/README.md) |
 
 ## 快速参与
 

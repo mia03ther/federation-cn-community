@@ -1,6 +1,6 @@
 # 白话 Yuma 共识：去中心化 AI 网络的博弈与分钱法则
 
-> **文档信息**：社区原创机制科普｜撰写日期：`2026-10-07`｜如需对照协议公式与官方文档，见 [Yuma 共识官方文档中文版](./yuma-consensus-docs-zh.md)。
+> **文档信息**：社区原创机制科普｜撰写日期：`2026-10-07`｜官方概念文档见 [Learn Bittensor Yuma Consensus](https://learnbittensor.org/concepts/scoring-rewards/yuma-consensus)。
 > **研究边界**：本文聚焦 Yuma 共识与激励分配机制解析，不构成任何投资建议。
 
 ![Yuma 共识概念头图](../assets/yuma_header_logo.png)

@@ -41,6 +41,7 @@
 ### 跨子网与跨平台微观对比研究
 
 - [DeAI 平台与子网微观研究全景：Bittensor 六大子网赛道 vs 非 Bittensor 十大平台](./platform-and-subnets-landscape.md)（横向对比 Bittensor 核心子网与独立 DeAI 平台的激励机制、验证算法与实测指标）
+- [有实际产出的 Bittensor 子网清单](./subnets-with-live-products.md)（按可访问产品、API 与文档证据筛选的 15 个子网排查对照表）
 
 ## 研究参考资料
 

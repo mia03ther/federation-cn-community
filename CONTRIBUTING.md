@@ -12,7 +12,7 @@
    - 提交论文精读：复制 [literature/TEMPLATE.md](./literature/TEMPLATE.md) 到 `literature/notes/YYYY-<short-slug>.md`，并在文献总表中挂出相对链接。
    - 补充 Bittensor 101 笔记或勘误：在 `bittensor/101/` 下新增 `.md` 文件或更新 [bittensor/101/README.md](./bittensor/101/README.md)。
    - 提交子网机制拆解：复制 [bittensor/subnets/TEMPLATE.md](./bittensor/subnets/TEMPLATE.md) 到 `bittensor/subnets/sn<编号>-<子网名>.md`，并在 [bittensor/subnets/README.md](./bittensor/subnets/README.md) 案例表登记。
-   - 提交 Bittensor 深度研报或海外研究译文：在 `bittensor/reports/` 下新增 `YYYY-<short-slug>.md`，并在 [bittensor/reports/README.md](./bittensor/reports/README.md) 登记。
+   - 提交 Bittensor 原创深度研报：在 `bittensor/reports/` 下新增 `YYYY-<short-slug>.md`，并在 [bittensor/reports/README.md](./bittensor/reports/README.md) 登记。
 3. **提交 Pull Request**：按 PR 模板勾选自检项并简述改动。
 
 如仅想反馈文档错误或提出讨论，也可以直接在仓库 Issues 中留言。
@@ -21,7 +21,7 @@
 
 - **纯 Markdown 与文件命名**：统一使用 `.md` 格式。内容目录下的正文文件一律采用英文小写字母、数字与短横线（如 `2025-lui-bittensor-empirical.md`、`sn64-chutes.md`），不含空格或特殊字符。每个正文文件需包含一级标题（`# `）。
 - **附件与体积限制**：本仓库只沉淀文本、索引与公开链接，不上传 `.pdf`、`.zip`、`.docx`、`.pptx` 等二进制文档附件，也不允许提交大于 2 MB 的单文件。必要配图请放入对应板块的 `assets/` 目录并以相对路径引用。
-- **出处与核验日期**：新增文献、翻译或机制拆解必须注明原始链接（arXiv、DOI、官方文档或源码仓库）、作者/机构以及核验日期，不得留存未核验的占位文字。
+- **出处与核验日期**：新增文献索引、原创精读或机制拆解必须注明原始链接（arXiv、DOI、官方文档或源码仓库）、作者/机构以及核验日期，不得留存未核验的占位文字。
 - **研究合规边界**：子网机制拆解聚焦博弈逻辑、激励机制与工程实现，**不涉及代币交易指导、投资推荐或投资收益测算**。
 - **版权与隐私**：确保提交内容不涉及侵权、个人隐私或未公开的内部资料。
 

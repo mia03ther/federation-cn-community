@@ -3,7 +3,7 @@
 - [ ] `literature/` 去中心化 AI 文献索引、综述或精读笔记
 - [ ] `bittensor/101/` Bittensor 入门笔记或勘误
 - [ ] `bittensor/subnets/` Bittensor 子网机制拆解
-- [ ] `bittensor/reports/` Bittensor 深度研报或外文精翻
+- [ ] `bittensor/reports/` Bittensor 原创深度研报
 - [ ] 其他维护与修复
 
 ## 改动说明
