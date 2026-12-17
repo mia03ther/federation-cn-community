@@ -10,6 +10,7 @@
 | `SN64` | [Chutes](./sn64-chutes.md) | 算力与推理 | 无服务器推理调度、TEE 可验证推理与验证者抽检防作弊 | `2026-12-16` |
 | `SN13` | [Data Universe](./sn13-data-universe.md) | 数据生产 | 动态 desirability 稀缺性定价、去重贬值与抽样防刷 | `2026-12-16` |
 | `SN5` | [OpenKaito](./sn5-openkaito.md) | 数据生产 / Agent | 文本 Embedding 训练与服务、InfoNCE 对比损失评估 | `2026-12-16` |
+| `SN41` | [Almanac](./sn41-almanac.md) | 预测决策 / Agent | 双机制混合（Market 0.95 + Forecasting 0.05）、Pareto 旋钮与 Brier skill 锚定市场 | `2026-12-17` |
 
 ## 跨子网研究
 
