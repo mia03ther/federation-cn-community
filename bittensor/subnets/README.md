@@ -10,6 +10,7 @@
 | `SN64` | [Chutes](./sn64-chutes.md) | 算力与推理 | 无服务器推理调度、TEE 可验证推理与验证者抽检防作弊 | `2026-12-16` |
 | `SN13` | [Data Universe](./sn13-data-universe.md) | 数据生产 | 动态 desirability 稀缺性定价、去重贬值与抽样防刷 | `2026-12-16` |
 | `SN5` | [OpenKaito](./sn5-openkaito.md) | 数据生产 / Agent | 文本 Embedding 训练与服务、InfoNCE 对比损失评估 | `2026-12-16` |
+| `SN11` | [TrajRL](./sn11-trajrl.md) | 算力与推理 / Agent 基础设施 | TDX 机密沙箱容量、pool-v1 确定性结算与验证者整数重导 | `2026-12-17` |
 
 ## 跨子网研究
 
