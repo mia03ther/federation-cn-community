@@ -5,6 +5,7 @@
 - [白话 Yuma 共识：去中心化 AI 网络的博弈与分钱法则](./yuma-consensus-plain-guide.md)（原创）
 - [白话 dTAO：子网池子、Alpha 定价与排放算例](./dtao-plain-guide.md)（原创）
 - [btcli 与矿工常见报错排障合集](./btcli-miner-troubleshooting-faq.md)（原创，排障 FAQ）
+- [验证者经济学：权重、债券与排放的博弈](./validator-economics-guide.md)（原创）
 - [Bittensor 白皮书](https://bittensor.com/whitepaper)
 - [Learn Bittensor](https://learnbittensor.org/) · [Yuma 共识文档](https://learnbittensor.org/concepts/scoring-rewards/yuma-consensus)
 - [OpenTensor BITs](https://github.com/opentensor/bits)
